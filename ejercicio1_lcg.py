@@ -1,8 +1,4 @@
-# =========================
-# Lab 07 - Ejercicio 1: LCG
-# =========================
-# Requisitos: numpy, scipy, matplotlib
-# pip install numpy scipy matplotlib
+# Ejercicio 1: LCG
 
 import math
 import numpy as np
