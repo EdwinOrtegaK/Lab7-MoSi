@@ -1,0 +1,52 @@
+# Python general
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.dll
+
+# Compiled files
+*.exe
+*.out
+*.app
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+.venv.bak/
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# Data / Outputs / Reports
+*.csv
+*.tsv
+*.dat
+*.tmp
+*.log
+*.bak
+*.npy
+*.npz
+*.pkl
+
+# Figures / plots / exports
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+MANIFEST
