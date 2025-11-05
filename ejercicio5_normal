@@ -1,0 +1,75 @@
+# Ejercicio 5: Comparar muestras de una Normal
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+
+# Parámetros de la distribución
+mu = 0        # media
+sigma = 1     # desviación estándar
+N = 1000      # tamaño de muestra
+alpha = 0.05  # nivel de significancia
+
+# 1. Muestra teórica (scipy.stats)
+teorica = stats.norm.rvs(loc=mu, scale=sigma, size=N, random_state=2025)
+
+# 2. Muestra empírica (transformada integral)
+u = np.random.rand(N)  # uniforme [0,1)
+empirica = stats.norm.ppf(u, loc=mu, scale=sigma)  # inversa de la CDF normal
+
+# 3. Pruebas estadísticas
+
+
+# Kolmogorov–Smirnov (comparar distribuciones)
+ks_stat, ks_p = stats.ks_2samp(teorica, empirica)
+
+# Chi-cuadrado (comparar frecuencias por intervalos)
+num_bins = 20
+counts1, bins = np.histogram(teorica, bins=num_bins)
+counts2, _ = np.histogram(empirica, bins=bins)
+
+# Ajustar suma total exactamente
+counts2 = counts2 * (counts1.sum() / counts2.sum())
+
+# Redondear para evitar diferencias decimales
+counts2 = np.round(counts2, 6)
+counts1 = np.round(counts1, 6)
+
+# Filtrar bins donde f_exp = 0
+mask = counts2 > 0
+counts1 = counts1[mask]
+counts2 = counts2[mask]
+
+diff = counts1.sum() - counts2.sum()
+if abs(diff) > 1e-8:
+    counts2[-1] += diff
+
+# Aplicar prueba Chi-cuadrado
+chi2_stat, chi2_p = stats.chisquare(f_obs=counts1, f_exp=counts2)
+
+
+
+# -----------------------------
+# 4. Resultados
+# -----------------------------
+print(f"=== Ejercicio 5: Comparar muestras de una Normal ===")
+print(f"N = {N}, mu = {mu}, sigma = {sigma}, alpha = {alpha}\n")
+
+print(f"Kolmogorov-Smirnov: stat = {ks_stat:.4f}, p = {ks_p:.4f} -> ",
+      "NO rechazo H0" if ks_p >= alpha else "Rechazo H0")
+
+print(f"Chi-cuadrado: stat = {chi2_stat:.4f}, p = {chi2_p:.4f} -> ",
+      "NO rechazo H0" if chi2_p >= alpha else "Rechazo H0")
+
+# -----------------------------
+# 5. Visualización
+# -----------------------------
+plt.figure(figsize=(8,4))
+plt.hist(teorica, bins=30, density=True, alpha=0.6, label="Muestra teórica (scipy.stats)")
+plt.hist(empirica, bins=30, density=True, alpha=0.6, label="Muestra empírica (Transformada integral)")
+plt.title("Comparación de dos muestras ~ N(0,1)")
+plt.xlabel("x")
+plt.ylabel("Densidad")
+plt.legend()
+plt.tight_layout()
+plt.show()
